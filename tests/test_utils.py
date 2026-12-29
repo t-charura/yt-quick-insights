@@ -3,6 +3,7 @@ import typer
 import yaml
 
 from yt_quick_insights import utils
+from yt_quick_insights.task import task_manager
 
 
 @pytest.mark.parametrize(
@@ -60,3 +61,7 @@ def test_load_yaml_file_invalid_yaml(tmp_path):
 def test_initialize_llm_without_api_key(api_key):
     with pytest.raises(typer.Abort, match="Missing API key"):
         utils.initialize_llm("gpt-5-mini", api_key)
+
+
+def test_yaml_location_matches_file_read_by_task_manager():
+    assert f"/{task_manager.file_name}[" in utils.get_yaml_location().replace("\\", "/")
