@@ -43,6 +43,15 @@ def test_load_user_tasks(user_tasks):
         assert tm._load_user_tasks() == user_tasks
 
 
+def test_empty_user_file_keeps_default_tasks(default_tasks):
+    with patch(
+        "yt_quick_insights.utils.load_yaml_file", side_effect=[default_tasks, None]
+    ):
+        tm = TaskManager()
+        assert tm.user_tasks == {}
+        assert tm.tasks == default_tasks
+
+
 def test_merge_tasks(default_tasks, user_tasks, merged_tasks):
     with patch(
         "yt_quick_insights.utils.load_yaml_file",
