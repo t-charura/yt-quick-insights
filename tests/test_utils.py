@@ -60,8 +60,18 @@ def test_load_yaml_file_invalid_yaml(tmp_path):
 @pytest.mark.parametrize("api_key", [None, ""])
 def test_initialize_llm_without_api_key(api_key):
     with pytest.raises(typer.Abort, match="Missing API key"):
-        utils.initialize_llm("gpt-5-mini", api_key)
+        utils.initialize_llm("gpt-6-luna", api_key)
 
 
 def test_yaml_location_matches_file_read_by_task_manager():
     assert f"/{task_manager.file_name}[" in utils.get_yaml_location().replace("\\", "/")
+
+
+@pytest.mark.parametrize(
+    "model_name, sends_temperature",
+    [("gpt-4.1-mini", True), ("gpt-5.4-mini", False), ("gpt-6-luna", False)],
+)
+def test_temperature_is_only_sent_to_gpt_4_models(model_name, sends_temperature):
+    llm = utils.initialize_llm(model_name, "test-key")
+    payload = llm._get_request_payload("Test")
+    assert ("temperature" in payload) == sends_temperature

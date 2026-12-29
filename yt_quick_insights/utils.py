@@ -67,14 +67,15 @@ def initialize_llm(model_name: str, api_key: str | None) -> ChatOpenAI:
     if not api_key:
         raise typer.Abort("Missing API key")
 
-    if model_name.startswith("gpt-5"):
-        return ChatOpenAI(model=model_name, api_key=SecretStr(api_key))
+    # Newer models are reasoning models, which may reject a custom temperature
+    if model_name.startswith("gpt-4"):
+        return ChatOpenAI(
+            model=model_name,
+            api_key=SecretStr(api_key),
+            temperature=0,
+        )
 
-    return ChatOpenAI(
-        model=model_name,
-        api_key=SecretStr(api_key),
-        temperature=0,
-    )
+    return ChatOpenAI(model=model_name, api_key=SecretStr(api_key))
 
 
 def save_to_file(file_name: str, content: str) -> None:

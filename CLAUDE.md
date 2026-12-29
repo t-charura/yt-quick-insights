@@ -64,7 +64,7 @@ The main settings are `OPENAI_API_KEY` and `OPENAI_MODEL_NAME`.
 The default model is set in `config.py`, but its name is also written out in `README.md`,
 `frontend/views/components.py` and `frontend/views/env_file.py`. Update all of them together.
 
-`utils.initialize_llm()` sets `temperature=0` except for `gpt-5*` models. Check this when adding other model families.
+`utils.initialize_llm()` sets `temperature=0` only for `gpt-4*` models, because newer reasoning models may reject it.
 
 ### Error handling
 
