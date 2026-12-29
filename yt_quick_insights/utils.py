@@ -21,7 +21,7 @@ def clean_youtube_video_title(video_title: str) -> str:
     Returns:
         The cleaned video title
     """
-    allowed_chars = re.sub(r"[^a-z0-9 ]", "", video_title.lower()).strip()
+    allowed_chars = re.sub(r"[^\w ]", "", video_title.lower()).strip()
     return re.sub(r"\s+", " ", allowed_chars).replace(" ", "_")[0:200]
 
 

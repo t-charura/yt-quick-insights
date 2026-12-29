@@ -42,7 +42,9 @@ def submit_form(form: int, api_key: str = "test-key") -> AppTest:
     app = AppTest.from_file(str(settings.STREAMLIT_APP), default_timeout=30).run()
     urls = [i for i in app.text_input if i.label == "YouTube Video URL"]
     api_keys = [i for i in app.text_input if i.label == "OpenAI API Key"]
-    urls[form].set_value("https://www.youtube.com/watch?v=VIDEO_ID")
+    urls[form].set_value(
+        "https://www.youtube.com/watch?v=VIDEO_ID-11&list=WL&index=2&t=41s"
+    )
     api_keys[form].set_value(api_key)
     return app.button[form].click().run()
 
@@ -75,7 +77,9 @@ def test_successful_result_can_be_downloaded(form, mock_transcript):
 
     assert not app.exception
     assert not app.error
-    assert "Test Result" in [markdown.value for markdown in app.markdown]
+    markdown = [markdown.value for markdown in app.markdown]
+    assert "# [Test Title](https://www.youtube.com/watch?v=VIDEO_ID-11)" in markdown
+    assert "Test Result" in markdown
     assert len(app.get("download_button")) == 1
 
 

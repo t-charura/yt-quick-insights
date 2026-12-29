@@ -13,6 +13,7 @@ from yt_quick_insights.task import task_manager
         ("Title with UPPERCASE and 123", "title_with_uppercase_and_123"),
         ("  Title with spaces  ", "title_with_spaces"),
         ("Title with special chars !@#$%^&*()", "title_with_special_chars"),
+        ("Über 5 Fragen: Lohnt es sich?", "über_5_fragen_lohnt_es_sich"),
         ("A" * 250, "a" * 200),  # Test truncation
         ("", ""),  # Test empty string
     ],
