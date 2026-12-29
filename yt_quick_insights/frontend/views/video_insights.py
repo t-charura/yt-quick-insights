@@ -17,9 +17,9 @@ def initialize_session_state():
     if "submitted_deep_dive" not in st.session_state:
         st.session_state.submitted_deep_dive = False
     if "video_insights" not in st.session_state:
-        st.session_state.video_insights = ""
+        st.session_state.video_insights = None
     if "deep_dive" not in st.session_state:
-        st.session_state.deep_dive = ""
+        st.session_state.deep_dive = None
     if "url" not in st.session_state:
         st.session_state.url = ""
 
@@ -93,13 +93,9 @@ def process_user_inputs():
 # Display insights
 def display_results():
     if st.session_state.submitted:
-        result_container = st.container(border=True)
-        result_container.markdown(st.session_state.video_insights)
-
-        if st.session_state.video_insights:
-            components.download_summary_btn(
-                st.session_state.video_insights, unique_key="video_insights"
-            )
+        components.display_video_result(
+            st.session_state.video_insights, unique_key="video_insights"
+        )
 
 
 def render_video_insights():

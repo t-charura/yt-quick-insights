@@ -1,8 +1,13 @@
+import re
+
 import streamlit as st
 from langchain_community.callbacks import OpenAICallbackHandler
 
+from yt_quick_insights import utils
 from yt_quick_insights.config import settings
+from yt_quick_insights.frontend.caching import VideoResult
 from yt_quick_insights.task import ExtractionMethods
+from yt_quick_insights.youtube_transcript import FALLBACK_TITLE
 
 # Constants
 default_task = ExtractionMethods.general_summary
@@ -133,7 +138,24 @@ def show_cost_and_token_usage(cb: OpenAICallbackHandler):
     )
 
 
-def download_summary_btn(summary: str, unique_key: str):
+def display_video_result(result: VideoResult, unique_key: str):
+    """Show the result below the linked video title and offer it as a download."""
+    title = "YouTube Video" if result.title == FALLBACK_TITLE else result.title
+    # Titles are plain text, so characters with a meaning in Markdown must be escaped
+    escaped_title = re.sub(r"([\\`*_\[\]<>$#~|:])", r"\\\1", title)
+
+    result_container = st.container(border=True)
+    result_container.markdown(f"# [{escaped_title}]({result.link})")
+    result_container.markdown(result.text)
+
+    download_summary_btn(
+        f"# {title}\n\n{result.link}\n\n{result.text}",
+        unique_key=unique_key,
+        file_name=utils.clean_youtube_video_title(title),
+    )
+
+
+def download_summary_btn(summary: str, unique_key: str, file_name: str = ""):
     col1, col2 = st.columns(2)
 
     file_format = col2.radio("File format", (".txt", ".md"), key=f"radio_{unique_key}")
@@ -141,7 +163,7 @@ def download_summary_btn(summary: str, unique_key: str):
     col1.download_button(
         label="DOWNLOAD",
         data=summary,
-        file_name=f"youtube_insights{file_format}",
+        file_name=f"{file_name or 'youtube_insights'}{file_format}",
         mime="text/plain",
         key=f"btn_{unique_key}",
     )

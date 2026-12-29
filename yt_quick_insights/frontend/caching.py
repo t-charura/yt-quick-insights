@@ -1,3 +1,5 @@
+from typing import NamedTuple
+
 import streamlit as st
 
 from yt_quick_insights import (
@@ -10,13 +12,21 @@ from yt_quick_insights.config import settings
 from yt_quick_insights.task import ExtractionMethods
 
 
+class VideoResult(NamedTuple):
+    """Text generated for a video, with the details needed to show where it came from."""
+
+    title: str
+    link: str
+    text: str
+
+
 @st.cache_data
 def extract_insights(
     video_url: str,
     task: ExtractionMethods,
     model_name: str,
     api_key: str,
-) -> str:
+) -> VideoResult:
     """
     Extract insights from YouTube transcript
 
@@ -27,16 +37,17 @@ def extract_insights(
         api_key: OpenAI API key
 
     Returns:
-        The summary of the transcript
+        The summary of the transcript with the title and link of the video
     """
     quick_insights = get_quick_insights(
         url=video_url,
         task_details=task,
         video_language=settings.DEFAULT_LANGUAGES,
     )
-    return quick_insights.extract(
-        model_name=model_name,
-        api_key=api_key,
+    return VideoResult(
+        title=quick_insights.title,
+        link=YoutubeTranscript.get_video_link(video_url),
+        text=quick_insights.extract(model_name=model_name, api_key=api_key),
     )
 
 
@@ -79,7 +90,7 @@ def answer_question(
     question: str,
     model_name: str,
     api_key: str,
-) -> str:
+) -> VideoResult:
     """
     Answer a user question about a YouTube video transcript.
 
@@ -90,7 +101,7 @@ def answer_question(
         api_key: OpenAI API key
 
     Returns:
-        Answer to the user question
+        Answer to the user question with the title and link of the video
     """
     # Get title and transcript
     yt_title, yt_transcript = YoutubeTranscript().download_from_url(
@@ -102,4 +113,8 @@ def answer_question(
         transcript=yt_transcript,
         user_question=question,
     )
-    return deep_dive.extract(model_name=model_name, api_key=api_key)
+    return VideoResult(
+        title=yt_title,
+        link=YoutubeTranscript.get_video_link(video_url),
+        text=deep_dive.extract(model_name=model_name, api_key=api_key),
+    )

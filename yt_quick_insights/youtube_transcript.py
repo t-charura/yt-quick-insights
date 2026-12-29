@@ -77,6 +77,19 @@ class YoutubeTranscript:
         )
 
     @staticmethod
+    def get_video_link(video_url: str) -> str:
+        """
+        Get a clean link to the video, without extras such as playlist or timestamp.
+
+        Args:
+            video_url: The URL of the YouTube video in any supported form.
+
+        Returns:
+            The link to the video. Example: "https://www.youtube.com/watch?v=VIDEO_ID"
+        """
+        return f"https://www.youtube.com/watch?v={YoutubeLoader.extract_video_id(video_url)}"
+
+    @staticmethod
     def _get_title(video_id: str) -> str:
         """
         Get the video title from YouTube's oEmbed endpoint, which doesn't need an API key.
