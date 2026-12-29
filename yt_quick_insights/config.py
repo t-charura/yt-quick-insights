@@ -8,7 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     # OPENAI settings
     OPENAI_API_KEY: Optional[str] = None
-    OPENAI_MODEL_NAME: str = "gpt-5-mini"
+    OPENAI_MODEL_NAME: str = "gpt-6-luna"
 
     # Directories
     PROJECT_DIR: Path = Path(__file__).resolve().parent
