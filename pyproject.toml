@@ -16,6 +16,7 @@ dependencies = [
     "langchain-openai>=0.3.0,<0.4",
     "pydantic-settings>=2.4.0,<3",
     "streamlit>=1.38.0,<2",
+    "requests>=2.32.0,<3",
 ]
 
 [project.urls]

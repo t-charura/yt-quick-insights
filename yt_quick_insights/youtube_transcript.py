@@ -1,10 +1,12 @@
 import re
 from typing import Tuple
-from urllib.error import HTTPError
 
+import requests
 from langchain_community.document_loaders import YoutubeLoader
 from langchain_core.documents import Document
-from pytube.exceptions import PytubeError
+
+OEMBED_URL = "https://www.youtube.com/oembed"
+FALLBACK_TITLE = "YouTube Video Title could not be retrieved"
 
 
 class YoutubeTranscript:
@@ -35,19 +37,6 @@ class YoutubeTranscript:
             yt_document = self._load(
                 video_url=video_url,
                 video_language=video_language,
-                add_video_info=True,
-            )
-        except (PytubeError, HTTPError) as e:
-            # Common error, when YouTube makes changes to their API structure and "pytube" has not yet adjusted
-            # pytube is used by langchain's YoutubeLoader to fetch video details
-            yt_document = self._load(
-                video_url=video_url,
-                video_language=video_language,
-                add_video_info=False,
-            )
-            return (
-                "YouTube Video Title could not be retrieved",
-                self._clean_text(yt_document.page_content),
             )
         except ValueError:
             raise ValueError(
@@ -60,21 +49,44 @@ class YoutubeTranscript:
             )
 
         return (
-            self._clean_text(yt_document.metadata.get("title")),
+            self._clean_text(self._get_title(yt_document.metadata["source"])),
             self._clean_text(yt_document.page_content),
         )
 
     @staticmethod
-    def _load(
-        video_url: str, video_language: str | list[str], add_video_info: bool
-    ) -> Document:
+    def _get_title(video_id: str) -> str:
         """
-        Load the transcript from the YouTube URL with the option to add video info.
+        Get the video title from YouTube's oEmbed endpoint, which doesn't need an API key.
+
+        Args:
+            video_id: The ID of the YouTube video.
+
+        Returns:
+            The video title, or a placeholder if it could not be retrieved.
+        """
+        try:
+            response = requests.get(
+                OEMBED_URL,
+                params={
+                    "url": f"https://www.youtube.com/watch?v={video_id}",
+                    "format": "json",
+                },
+                timeout=10,
+            )
+            response.raise_for_status()
+            return response.json()["title"]
+        except (requests.RequestException, KeyError):
+            # A missing title should not prevent the user from getting insights
+            return FALLBACK_TITLE
+
+    @staticmethod
+    def _load(video_url: str, video_language: str | list[str]) -> Document:
+        """
+        Load the transcript from the YouTube URL.
 
         Args:
             video_url: The URL of the YouTube video. Example: "https://www.youtube.com/watch?v=VIDEO_ID"
             video_language: The language of the transcript. Example: "en" or ["en", "de"]
-            add_video_info: Whether to add video info to the transcript. Example: True or False
 
         Returns:
             A Document object containing the transcript of the YouTube video and metadata.
@@ -83,7 +95,6 @@ class YoutubeTranscript:
         loader = YoutubeLoader.from_youtube_url(
             youtube_url=video_url,
             language=video_language,
-            add_video_info=add_video_info,
         )
         return loader.load()[0]
 

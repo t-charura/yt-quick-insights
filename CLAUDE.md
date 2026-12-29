@@ -74,8 +74,8 @@ The core classes turn OpenAI errors into `typer.Abort("Invalid API key")` or `ty
 ## Conventions
 
 - Google-style docstrings and type hints; black formatting; 120 character line limit in flake8.
-- Tests must not need network access or an API key. Mock `YoutubeLoader` and `utils.load_yaml_file`, as the existing tests
-  do.
+- Tests must not need network access or an API key. Mock `YoutubeLoader`, `requests.get` and `utils.load_yaml_file`, as
+  the existing tests do.
 - The CLI starts Streamlit with `sys.executable -m streamlit`, not `streamlit`, because isolated installs such as
   `uv tool install` don't put it on PATH.
 - Commit messages must not mention Claude: no `Co-Authored-By: Claude` line or similar.
@@ -85,4 +85,5 @@ The core classes turn OpenAI errors into `typer.Abort("Invalid API key")` or `ty
 - `youtube-transcript-api` is pinned to an exact version. YouTube changes have broken transcript downloads before, so test
   with a real video when updating it.
 - `typer` must stay at 0.15.4 or later: earlier 0.15 versions allow a `click` version that crashes `insights --help`.
-- `pytube` often fails to read video titles. `YoutubeTranscript` then falls back to a placeholder title.
+- Video titles come from YouTube's oEmbed endpoint, with a placeholder title as fallback. `pytube` is only used to read
+  playlists.
