@@ -111,8 +111,12 @@ def display_openai_errors(error_message, model_name):
 def show_cost_and_token_usage(cb: OpenAICallbackHandler):
     col1, col2 = st.columns(2)
 
-    dollar_cost = f"${cb.total_cost:.4f}"
-    cent_cost = f"{cb.total_cost * 100:.2f}¢"
+    # LangChain reports a cost of 0 for models it has no price for
+    if cb.total_tokens and not cb.total_cost:
+        cost = "- Not available for this model. See [OpenAI pricing](https://developers.openai.com/api/docs/pricing)."
+    else:
+        cost = f"""- **${cb.total_cost:.4f}**
+        - **{cb.total_cost * 100:.2f}¢**"""
 
     col1.info(
         f"""
@@ -124,8 +128,7 @@ def show_cost_and_token_usage(cb: OpenAICallbackHandler):
     col2.warning(
         f"""
         :material/credit_card: Cost for this summary:
-        - **{dollar_cost}**
-        - **{cent_cost}**
+        {cost}
         """
     )
 
