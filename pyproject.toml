@@ -1,31 +1,39 @@
-[tool.poetry]
+[project]
 name = "yt-quick-insights"
 version = "1.0.2"
 description = ""
-authors = ["Tendai <tendai.charura@gmail.com>"]
+authors = [{ name = "Tendai", email = "tendai.charura@gmail.com" }]
 license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
-homepage = 'https://github.com/t-charura/yt-quick-insights'
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "langchain-community>=0.3.0,<0.4",
+    "youtube-transcript-api==1.1.0",
+    "pytube>=15.0.0,<16",
+    "typer>=0.15.0,<0.16",
+    "rich>=13.7.1,<14",
+    "langchain-openai>=0.3.0,<0.4",
+    "pydantic-settings>=2.4.0,<3",
+    "streamlit>=1.38.0,<2",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.11,<3.14"
-langchain-community = "^0.3.0"
-youtube-transcript-api = "1.1.0"
-pytube = "^15.0.0"
-typer = "^0.15.0"
-rich = "^13.7.1"
-langchain-openai = "^0.3.0"
-pydantic-settings = "^2.4.0"
-streamlit = "^1.38.0"
+[project.urls]
+Homepage = "https://github.com/t-charura/yt-quick-insights"
 
-[tool.poetry.group.dev.dependencies]
-black = "^24.8.0"
-pytest = "^8.3.2"
-flake8 = "^7.1.1"
+[project.scripts]
+insights = "yt_quick_insights.cli:app"
+
+[dependency-groups]
+dev = [
+    "black>=24.8.0,<25",
+    "pytest>=8.3.2,<9",
+    "flake8>=7.1.1,<8",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.12.0,<0.13"]
+build-backend = "uv_build"
 
-[tool.poetry.scripts]
-insights = "yt_quick_insights.cli:app"
+[tool.uv.build-backend]
+module-root = ""
