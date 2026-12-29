@@ -33,7 +33,11 @@ class TaskManager:
             A dictionary of user-defined available_extraction_methods.
         """
         try:
-            return utils.load_yaml_file(self.file_name, settings.HOME_DIR / ".insights")
+            # An empty YAML file is loaded as None
+            return (
+                utils.load_yaml_file(self.file_name, settings.HOME_DIR / ".insights")
+                or {}
+            )
         except FileNotFoundError:
             return {}
 
