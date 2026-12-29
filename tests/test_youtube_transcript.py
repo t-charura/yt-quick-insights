@@ -1,8 +1,10 @@
 from unittest.mock import patch, MagicMock
 
 import pytest
+import requests
 
 from yt_quick_insights import YoutubeTranscript
+from yt_quick_insights.youtube_transcript import FALLBACK_TITLE
 
 
 @pytest.fixture
@@ -16,9 +18,16 @@ def mock_loader():
         yield mock
 
 
-def test_download_from_url_success(youtube_transcript, mock_loader):
+@pytest.fixture
+def mock_get():
+    with patch("yt_quick_insights.youtube_transcript.requests.get") as mock:
+        mock.return_value.json.return_value = {"title": "Test Title"}
+        yield mock
+
+
+def test_download_from_url_success(youtube_transcript, mock_loader, mock_get):
     mock_document = MagicMock()
-    mock_document.metadata = {"title": "Test Title"}
+    mock_document.metadata = {"source": "VIDEO_ID"}
     mock_document.page_content = "Test Content"
     mock_loader.from_youtube_url.return_value.load.return_value = [mock_document]
 
@@ -29,6 +38,17 @@ def test_download_from_url_success(youtube_transcript, mock_loader):
     assert title == "Test Title"
     assert transcript == "Test Content"
     mock_loader.from_youtube_url.assert_called_once()
+    assert mock_get.call_args.kwargs["params"]["url"].endswith("watch?v=VIDEO_ID")
+
+
+def test_get_title_falls_back_on_request_error(mock_get):
+    mock_get.side_effect = requests.ConnectionError
+    assert YoutubeTranscript._get_title("VIDEO_ID") == FALLBACK_TITLE
+
+
+def test_get_title_falls_back_on_http_error(mock_get):
+    mock_get.return_value.raise_for_status.side_effect = requests.HTTPError
+    assert YoutubeTranscript._get_title("VIDEO_ID") == FALLBACK_TITLE
 
 
 def test_download_from_url_invalid_url(youtube_transcript, mock_loader):
