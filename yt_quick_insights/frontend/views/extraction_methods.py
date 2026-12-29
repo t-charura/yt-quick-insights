@@ -14,14 +14,11 @@ def display_title_and_description():
             Based on the content of the video, select an appropriate extraction method.
             
             Overview of all available extraction methods:
-            - **Extensive Summary**: Generate long and extensive summaries with lots of details        
-            - **General Summary**: Default, can be used for any type of content
-            - **How To Extraction**: For how to videos, Guides and tutorials
-            - **Knowledge Extraction**: For informational videos to understand a topic
-            - **Podcast Summary**: For podcast and discussions
-            - **Resource Extraction**: Quick overview of all resources mentioned in the video
-            - **Short Summary**: Summary of 3-6 bullet points
-    
+            - **General Summary**: Default for any video. Main message, key points and how to use them
+            - **How To Summary**: Action steps you can follow, for guides, tutorials and advice
+            - **Extensive Summary**: Detailed summary that replaces watching the video
+            - **Short Summary**: 4-8 bullet points for a quick first look
+
             To get started:
             - Select an appropriate extraction method from our available options. View all options in detail below.
             - For custom requirements, refer to the [Custom Extraction Method](/yaml_file) page.

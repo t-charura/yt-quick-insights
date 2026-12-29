@@ -8,6 +8,8 @@ from openai import AuthenticationError, NotFoundError
 from streamlit.testing.v1 import AppTest
 
 from yt_quick_insights.config import settings
+from yt_quick_insights.frontend.views.components import format_dropdown_label
+from yt_quick_insights.task import ExtractionMethods
 
 VIDEO_INSIGHTS, DEEP_DIVE = 0, 1
 both_forms = pytest.mark.parametrize(
@@ -52,6 +54,15 @@ def test_page_loads(page):
 
     assert not app.exception
     assert app.title
+
+
+def test_overview_lists_all_extraction_methods():
+    app = AppTest.from_file(str(settings.STREAMLIT_APP), default_timeout=30).run()
+    app.switch_page("views/extraction_methods.py").run()
+
+    overview = next(m.value for m in app.markdown if "Overview" in m.value)
+    for method in ExtractionMethods:
+        assert f"**{format_dropdown_label(method)}**" in overview
 
 
 @both_forms
