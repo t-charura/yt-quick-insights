@@ -2,9 +2,15 @@ from unittest.mock import patch, MagicMock
 
 import pytest
 import requests
+from youtube_transcript_api import (
+    AgeRestricted,
+    IpBlocked,
+    NoTranscriptFound,
+    VideoUnavailable,
+)
 
 from yt_quick_insights import YoutubeTranscript
-from yt_quick_insights.youtube_transcript import FALLBACK_TITLE
+from yt_quick_insights.youtube_transcript import FALLBACK_TITLE, TranscriptError
 
 
 @pytest.fixture
@@ -58,10 +64,22 @@ def test_download_from_url_invalid_url(youtube_transcript, mock_loader):
         youtube_transcript.download_from_url("invalid_url", "en")
 
 
-def test_download_from_url_no_transcript(youtube_transcript, mock_loader):
-    mock_loader.from_youtube_url.return_value.load.side_effect = IndexError
+@pytest.mark.parametrize(
+    "error, message",
+    [
+        (IndexError(), "does not have a transcript"),
+        (NoTranscriptFound("VIDEO_ID", ["en"], []), "does not have a transcript"),
+        (VideoUnavailable("VIDEO_ID"), "not available"),
+        (IpBlocked("VIDEO_ID"), "VPN"),
+        (AgeRestricted("VIDEO_ID"), "could not be retrieved"),
+    ],
+)
+def test_download_from_url_transcript_errors(
+    youtube_transcript, mock_loader, error, message
+):
+    mock_loader.from_youtube_url.return_value.load.side_effect = error
 
-    with pytest.raises(IndexError, match="Video does not have a transcript"):
+    with pytest.raises(TranscriptError, match=message):
         youtube_transcript.download_from_url(
             "https://www.youtube.com/watch?v=VIDEO_ID", "en"
         )

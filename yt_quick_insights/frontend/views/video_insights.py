@@ -6,6 +6,7 @@ from yt_quick_insights.config import settings
 from yt_quick_insights.frontend import caching
 from yt_quick_insights.frontend.views import components
 from yt_quick_insights.frontend.views import deep_dive as dd
+from yt_quick_insights.youtube_transcript import TranscriptError
 
 
 # Set session states
@@ -77,6 +78,10 @@ def process_user_inputs():
             st.error(
                 "Please provide a valid YouTube URL in the form of 'https://www.youtube.com/watch?v=VIDEO_ID'"
             )
+            st.session_state.submitted = False
+            st.session_state.url = None
+        except TranscriptError as e:
+            st.error(str(e))
             st.session_state.submitted = False
             st.session_state.url = None
         except typer.Abort as e:
