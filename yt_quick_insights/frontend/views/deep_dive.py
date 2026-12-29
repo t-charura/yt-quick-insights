@@ -5,6 +5,7 @@ from langchain_community.callbacks import get_openai_callback
 from yt_quick_insights.config import settings
 from yt_quick_insights.frontend import caching
 from yt_quick_insights.frontend.views import components
+from yt_quick_insights.youtube_transcript import TranscriptError
 
 
 def display_usage_guide():
@@ -71,6 +72,9 @@ def process_user_inputs():
             st.error(
                 "Please provide a valid YouTube URL in the form of 'https://www.youtube.com/watch?v=VIDEO_ID'"
             )
+            st.session_state.submitted_deep_dive = False
+        except TranscriptError as e:
+            st.error(str(e))
             st.session_state.submitted_deep_dive = False
         except typer.Abort as e:
             components.display_openai_errors(e, model_name)

@@ -4,9 +4,19 @@ from typing import Tuple
 import requests
 from langchain_community.document_loaders import YoutubeLoader
 from langchain_core.documents import Document
+from youtube_transcript_api import (
+    CouldNotRetrieveTranscript,
+    NoTranscriptFound,
+    RequestBlocked,
+    VideoUnavailable,
+)
 
 OEMBED_URL = "https://www.youtube.com/oembed"
 FALLBACK_TITLE = "YouTube Video Title could not be retrieved"
+
+
+class TranscriptError(Exception):
+    """Raised when a transcript can't be retrieved. The message is shown to the user."""
 
 
 class YoutubeTranscript:
@@ -30,7 +40,7 @@ class YoutubeTranscript:
 
         Raises:
             ValueError: If the URL is not valid.
-            IndexError: If the video does not have a transcript.
+            TranscriptError: If the transcript could not be retrieved.
         """
         try:
             # Try loading the transcript from the YouTube URL - not all videos have transcripts
@@ -43,9 +53,22 @@ class YoutubeTranscript:
                 "Please provide a valid YouTube URL "
                 'in the form of "https://www.youtube.com/watch?v=VIDEO_ID".'
             )
-        except IndexError:
-            raise IndexError(
-                "Video does not have a transcript. Please try another video."
+        except (IndexError, NoTranscriptFound):
+            # YoutubeLoader returns an empty list if transcripts are disabled
+            raise TranscriptError(
+                "Video does not have a transcript in a supported language. Please try another video."
+            )
+        except VideoUnavailable:
+            raise TranscriptError(
+                "This video is not available. Please check the URL or try another video."
+            )
+        except RequestBlocked:
+            raise TranscriptError(
+                "YouTube blocked the transcript download. If you are using a VPN, turn it off and try again."
+            )
+        except CouldNotRetrieveTranscript:
+            raise TranscriptError(
+                "The transcript of this video could not be retrieved. Please try another video."
             )
 
         return (
