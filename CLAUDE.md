@@ -80,6 +80,7 @@ the user as is.
 - Google-style docstrings and type hints; black formatting; 120 character line limit in flake8.
 - Tests must not need network access or an API key. Mock `YoutubeLoader`, `requests.get` and `utils.load_yaml_file`, as
   the existing tests do.
+- `tests/conftest.py` points the home directory to an empty folder, so tests never read the developer's `~/.insights`.
 - The CLI starts Streamlit with `sys.executable -m streamlit`, not `streamlit`, because isolated installs such as
   `uv tool install` don't put it on PATH.
 - Commit messages must not mention Claude: no `Co-Authored-By: Claude` line or similar.
