@@ -26,3 +26,16 @@ def test_missing_transcript_shows_error(form):
 
     assert not app.exception
     assert "does not have a transcript" in app.error[0].value
+
+
+@pytest.mark.parametrize("form", [VIDEO_INSIGHTS, DEEP_DIVE])
+def test_missing_api_key_shows_error(form, monkeypatch):
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", None)
+    with patch(
+        "yt_quick_insights.youtube_transcript.YoutubeTranscript.download_from_url",
+        return_value=("Test Title", "Test Content"),
+    ):
+        app = submit_form(form, api_key="")
+
+    assert not app.exception
+    assert "No API key provided" in app.error[0].value

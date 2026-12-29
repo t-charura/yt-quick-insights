@@ -79,7 +79,16 @@ def user_input_form(playlist: bool = False):
 
 
 def display_openai_errors(error_message, model_name):
-    if "Invalid API key" in str(error_message):
+    if "Missing API key" in str(error_message):
+        st.error(
+            """
+            ##### No API key provided!
+            - Enter your API key in the "OpenAI API Key" field.
+            - Or set a default value in the `.env` file. Learn more [here](/env_file).
+            - Generate a new API key at: https://platform.openai.com/account/api-keys.
+            """
+        )
+    elif "Invalid API key" in str(error_message):
         st.error(
             """
             ##### Invalid API key provided!
