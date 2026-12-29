@@ -34,7 +34,9 @@ class Settings(BaseSettings):
         "nl",
     ]
 
-    model_config = SettingsConfigDict(env_file=LOCAL_CONFIG_DIR / ".env")
+    model_config = SettingsConfigDict(
+        env_file=LOCAL_CONFIG_DIR / ".env", extra="ignore"
+    )
 
     # Load OPENAI_API_KEY from environment variable if not set in the .env file
     def __init__(self, **kwargs):
