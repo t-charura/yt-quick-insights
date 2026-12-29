@@ -12,6 +12,8 @@ from rich import print
 from yt_quick_insights import utils
 from yt_quick_insights.config import settings
 
+NO_ANSWER_MESSAGE = "No answer was found in this video. Try rephrasing your question."
+
 
 class QuickInsights:
     """
@@ -168,13 +170,15 @@ class DeepDive:
         chain = self.prompt_template | llm
 
         try:
-            return chain.invoke(
+            answer = chain.invoke(
                 {
                     "video_title": self.title,
                     "question": self.user_question,
                     "youtube_transcript": self.transcript,
                 }
             ).content
+            # The model may return an empty answer if the video doesn't cover the question
+            return answer if answer.strip() else NO_ANSWER_MESSAGE
         except AuthenticationError:
             raise typer.Abort("Invalid API key")
         except NotFoundError:
