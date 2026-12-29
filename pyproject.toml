@@ -11,7 +11,7 @@ dependencies = [
     "langchain-community>=0.3.0,<0.4",
     "youtube-transcript-api==1.1.0",
     "pytube>=15.0.0,<16",
-    "typer>=0.15.0,<0.16",
+    "typer>=0.15.4,<0.16",
     "rich>=13.7.1,<14",
     "langchain-openai>=0.3.0,<0.4",
     "pydantic-settings>=2.4.0,<3",
