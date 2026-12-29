@@ -138,7 +138,7 @@ def download_summary_btn(summary: str, unique_key: str):
     col1.download_button(
         label="DOWNLOAD",
         data=summary,
-        file_name=f"youtube_insights.{file_format}",
+        file_name=f"youtube_insights{file_format}",
         mime="text/plain",
         key=f"btn_{unique_key}",
     )
