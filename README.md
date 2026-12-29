@@ -84,10 +84,10 @@ tool.
 pip install yt-quick-insights
 ```
 
-**Using poetry**
+**Using uv**
 
 ```bash
-poetry add yt-quick-insights
+uv tool install yt-quick-insights
 ```
 
 To verify that everything works
@@ -124,6 +124,16 @@ The webapp should open automatically in your default browser. If not, navigate t
 
 For detailed usage instructions, please refer to the in-app Usage Guide. To set up a `.env` file or create a custom
 Extraction Method, navigate to the "Configuration" section in the app's navigation bar.
+
+## Development
+
+This project uses [uv](https://docs.astral.sh/uv/) to manage dependencies. After cloning the repository, run:
+
+```bash
+uv sync                # create .venv and install the app with its dev dependencies
+uv run insights run    # start the app
+uv run pytest          # run the tests
+```
 
 ## Limitations
 
