@@ -2,17 +2,20 @@ general_summary: |
   Summarize the video so that the viewer understands the most important content and knows how to use it.
   Use these sections:
   1. "In short": The main message in 1-2 sentences.
-  2. "Key points": 4-7 bullet points with the most important ideas. Explain each idea and why it matters in 1-2 sentences.
-  3. "How to use it": Up to 5 action steps, the most useful one first. Begin each step with a verb and say exactly what to do.
+  2. "Key points": One bullet point per main idea. Explain the idea and why it matters in 1-2 short sentences.
+  3. "How to use it": The action steps from the video, one short sentence each. Begin with a verb and say exactly what to do.
      Do not repeat the key points. Skip this section if the video gives no direct advice.
+
+  Keep it easy to scan, also for long videos: at most 10 key points and 10 action steps.
+  If the video has more, combine related ideas instead of leaving some out.
 
 how_to_summary: |
   Turn the advice from the video into action steps that the viewer can follow.
   Use these sections:
   1. "Goal": One sentence on what the viewer can achieve.
-  2. "Start here": The 3 steps with the biggest impact, based on what the video emphasizes.
-  3. "More steps": All other steps, grouped by topic. Keep the order if the steps build on each other.
-  4. "Avoid": Common mistakes and why they are a problem.
+  2. "Action steps": A numbered list with all steps from the video. Combine steps that say nearly the same.
+     If the video covers several topics, add a short heading for each topic and continue the numbering.
+  3. "Avoid": Common mistakes and why they are a problem. Only include mistakes that the steps do not cover.
 
   Write each step like this:
   - Begin with a verb and name one concrete thing to do.
@@ -20,15 +23,15 @@ how_to_summary: |
   - Add in a few words why it helps.
 
   If the video only explains a topic and gives no advice, do not use these sections and do not invent steps.
-  Instead, write "This video explains a topic and gives no direct advice." and list the 3-5 most important insights.
+  Instead, write "This video explains a topic and gives no direct advice." and list the most important insights.
 
 extensive_summary: |
   Write a detailed summary that replaces watching the video.
   1. Start with "In short": The main message in 2-3 sentences.
-  2. Continue with one section per topic, in the order of the video, and give each section a clear heading. In each section:
+  2. Continue with one section per topic and give each section a clear heading. In each section:
       - Explain the ideas step by step, so that someone new to the topic understands them.
       - Include the reasons, examples, stories and numbers that support them.
-  3. End with "How to use it": All action steps from the video, the most useful one first.
+  3. End with "How to use it": All action steps from the video.
      Begin each step with a verb and say exactly what to do. Skip this section if the video gives no direct advice.
 
   Do not add a recap at the end.
@@ -36,6 +39,7 @@ extensive_summary: |
 short_summary: |
   Give the viewer a quick overview of the video.
   - Write 4-8 bullet points, depending on how much content the video has.
-  - Write one short sentence with one idea per bullet point, 25 words at most. Start with the most important point.
-  - If the video gives advice, include the most useful action steps and begin them with a verb.
+    If the video has more ideas than that, combine related ideas instead of leaving some out.
+  - Write one short sentence per bullet point, 25 words at most.
+  - If the video gives advice, include the action steps and begin them with a verb.
   - Do not add headings, an introduction or a conclusion.

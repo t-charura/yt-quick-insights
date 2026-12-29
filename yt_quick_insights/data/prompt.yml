@@ -16,6 +16,8 @@ prompt: |
   - Say everything only once.
 
   *** Content Rules ***
+  - Cover every main idea of the video. If the video has one idea, focus on that one. If it has nine, include all nine.
+  - Keep the order of the video. If the video numbers its ideas or steps, use the same numbering.
   - Only use information from the transcript. Do not add your own advice or knowledge.
   - Action steps must be advice that the video itself gives to the viewer. Do not invent exercises or examples.
     A video that only explains how something works has no action steps, so do not turn its explanations into tasks.
