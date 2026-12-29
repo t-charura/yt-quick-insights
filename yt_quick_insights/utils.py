@@ -1,6 +1,7 @@
 import re
 from pathlib import Path
 
+import typer
 import yaml
 from langchain_openai import ChatOpenAI
 from pydantic import SecretStr
@@ -49,7 +50,7 @@ def load_yaml_file(file_name: str, directory: Path) -> dict[str, str]:
         raise yaml.YAMLError(f"Error parsing YAML file {yaml_file}: {e}")
 
 
-def initialize_llm(model_name: str, api_key: str) -> ChatOpenAI:
+def initialize_llm(model_name: str, api_key: str | None) -> ChatOpenAI:
     """
     Return an LLM instance
 
@@ -59,7 +60,13 @@ def initialize_llm(model_name: str, api_key: str) -> ChatOpenAI:
 
     Returns:
         LLM instance
+
+    Raises:
+        typer.Abort: If no API key is provided
     """
+    if not api_key:
+        raise typer.Abort("Missing API key")
+
     if model_name.startswith("gpt-5"):
         return ChatOpenAI(model=model_name, api_key=SecretStr(api_key))
 

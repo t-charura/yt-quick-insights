@@ -1,4 +1,5 @@
 import pytest
+import typer
 import yaml
 
 from yt_quick_insights import utils
@@ -53,3 +54,9 @@ def test_load_yaml_file_invalid_yaml(tmp_path):
     # Test loading an invalid YAML file
     with pytest.raises(yaml.YAMLError):
         utils.load_yaml_file(file_name, tmp_path)
+
+
+@pytest.mark.parametrize("api_key", [None, ""])
+def test_initialize_llm_without_api_key(api_key):
+    with pytest.raises(typer.Abort, match="Missing API key"):
+        utils.initialize_llm("gpt-5-mini", api_key)

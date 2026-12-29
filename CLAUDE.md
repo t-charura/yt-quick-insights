@@ -68,7 +68,8 @@ The default model is set in `config.py`, but its name is also written out in `RE
 
 ### Error handling
 
-The core classes turn OpenAI errors into `typer.Abort("Invalid API key")` or `typer.Abort("Invalid model name")`.
+The core classes turn OpenAI errors into `typer.Abort("Invalid API key")` or `typer.Abort("Invalid model name")`, and
+`utils.initialize_llm()` raises `typer.Abort("Missing API key")`.
 `components.display_openai_errors()` matches on those exact strings, so keep both sides in sync.
 
 `YoutubeTranscript` turns transcript failures into `TranscriptError`. The video and Deep Dive views show its message to
