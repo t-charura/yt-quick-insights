@@ -50,7 +50,7 @@ def display_usage_guide():
 
 def process_user_inputs():
     # Get Input Form
-    video_url, _, extraction_method, api_key, model_name, submit, hide_openai_info = (
+    video_url, extraction_method, api_key, model_name, submit, hide_openai_info = (
         components.user_input_form()
     )
 

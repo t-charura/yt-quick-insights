@@ -39,27 +39,14 @@ def format_dropdown_label(item):
     return string.replace("_", " ").title()
 
 
-def user_input_form(playlist: bool = False):
+def user_input_form():
 
-    with st.form("playlist_user_input_form" if playlist else "user_input_form"):
+    with st.form("user_input_form"):
 
-        url_label = "Playlist URL" if playlist else "YouTube Video URL"
-        url = st.text_input(url_label)
+        url = st.text_input("YouTube Video URL")
 
-        if playlist:
-            additional_instructions = st.text_area(
-                "Additional Instructions (optional)",
-            )
-        else:
-            additional_instructions = ""
-
-        em_label = (
-            "Extraction Method used for individual videos"
-            if playlist
-            else "Extraction Method"
-        )
         extraction_method = st.selectbox(
-            em_label,
+            "Extraction Method",
             ExtractionMethods,
             format_func=format_dropdown_label,
             index=default_index,
@@ -75,7 +62,6 @@ def user_input_form(playlist: bool = False):
 
         return (
             url,
-            additional_instructions,
             extraction_method,
             api_key,
             model_name,

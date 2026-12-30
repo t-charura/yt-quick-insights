@@ -36,13 +36,8 @@ Request flow for a single video:
    extraction method.
 4. `quick_insights.QuickInsights` fills the prompt template and calls the model from `utils.initialize_llm()`.
 
-The other two features follow the same pattern:
-
-- **Deep Dive** (`frontend/views/deep_dive.py`, `quick_insights.DeepDive`): answers a question about one video. It is a tab
-  on the video page, not a page of its own.
-- **Playlist** (`frontend/views/playlist_insights.py`, `youtube_playlist.PlaylistInsights`): summarizes each video in
-  sequence, then merges the summaries with one more model call. This class also draws Streamlit progress elements, so it
-  is not independent of the UI.
+**Deep Dive** (`frontend/views/deep_dive.py`, `quick_insights.DeepDive`) follows the same pattern and answers a question
+about one video. It is a tab on the video page, not a page of its own.
 
 Pages are registered in `frontend/streamlit_app.py`. Streamlit derives their URLs from the file names, and the help texts
 link to them (`/env_file`, `/yaml_file`, `/extraction_methods`), so renaming a page file breaks those links.
@@ -93,5 +88,4 @@ the user as is.
 - `youtube-transcript-api` is pinned to an exact version. YouTube changes have broken transcript downloads before, so test
   with a real video when updating it.
 - `typer` must stay at 0.15.4 or later: earlier 0.15 versions allow a `click` version that crashes `insights --help`.
-- Video titles come from YouTube's oEmbed endpoint, with a placeholder title as fallback. `pytube` is only used to read
-  playlists.
+- Video titles come from YouTube's oEmbed endpoint, with a placeholder title as fallback.
