@@ -66,7 +66,7 @@ def process_user_inputs():
                     model_name=model_name,
                 )
             if not hide_openai_info:
-                components.show_cost_and_token_usage(cb)
+                components.show_cost_and_token_usage(cb, model_name)
             st.session_state.submitted_deep_dive = True
         except ValueError:
             st.error(

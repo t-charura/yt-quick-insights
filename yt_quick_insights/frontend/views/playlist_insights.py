@@ -79,7 +79,7 @@ def process_user_inputs():
                     api_key=api_key,
                 )
             if not hide_openai_info:
-                components.show_cost_and_token_usage(cb)
+                components.show_cost_and_token_usage(cb, model_name)
             st.session_state.submitted_playlist = True
         except (HTTPError, KeyError):
             st.error(

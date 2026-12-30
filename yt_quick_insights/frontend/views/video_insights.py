@@ -71,7 +71,7 @@ def process_user_inputs():
                     api_key=api_key,
                 )
             if not hide_openai_info:
-                components.show_cost_and_token_usage(cb)
+                components.show_cost_and_token_usage(cb, model_name)
             st.session_state.url = video_url
             st.session_state.submitted = True
         except ValueError:

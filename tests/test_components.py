@@ -37,9 +37,20 @@ def test_cost_display(total_tokens, total_cost, expected):
     col1, col2 = MagicMock(), MagicMock()
 
     with patch.object(components.st, "columns", return_value=(col1, col2)):
-        components.show_cost_and_token_usage(cb)
+        components.show_cost_and_token_usage(cb, "unknown-model")
 
     assert expected in col2.warning.call_args.args[0]
+
+
+def test_cost_display_uses_own_prices():
+    cb = OpenAICallbackHandler()
+    cb.prompt_tokens, cb.completion_tokens, cb.total_tokens = 10_000, 1_000, 11_000
+    col1, col2 = MagicMock(), MagicMock()
+
+    with patch.object(components.st, "columns", return_value=(col1, col2)):
+        components.show_cost_and_token_usage(cb, "gpt-6-luna")
+
+    assert "**$0.0015**" in col2.warning.call_args.args[0]
 
 
 @pytest.mark.parametrize(

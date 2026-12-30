@@ -6,6 +6,7 @@ from langchain_community.callbacks import OpenAICallbackHandler
 from yt_quick_insights import utils
 from yt_quick_insights.config import settings
 from yt_quick_insights.frontend.caching import VideoResult
+from yt_quick_insights.pricing import calculate_cost
 from yt_quick_insights.task import ExtractionMethods
 from yt_quick_insights.youtube_transcript import FALLBACK_TITLE
 
@@ -113,15 +114,24 @@ def display_openai_errors(error_message, model_name):
         )
 
 
-def show_cost_and_token_usage(cb: OpenAICallbackHandler):
+def show_cost_and_token_usage(cb: OpenAICallbackHandler, model_name: str):
     col1, col2 = st.columns(2)
 
+    total_cost = calculate_cost(
+        model_name=model_name,
+        input_tokens=cb.prompt_tokens,
+        cached_input_tokens=cb.prompt_tokens_cached,
+        output_tokens=cb.completion_tokens,
+    )
+    if total_cost is None:
+        total_cost = cb.total_cost
+
     # LangChain reports a cost of 0 for models it has no price for
-    if cb.total_tokens and not cb.total_cost:
+    if cb.total_tokens and not total_cost:
         cost = "- Not available for this model. See [OpenAI pricing](https://developers.openai.com/api/docs/pricing)."
     else:
-        cost = f"""- **${cb.total_cost:.4f}**
-        - **{cb.total_cost * 100:.2f}¢**"""
+        cost = f"""- **${total_cost:.4f}**
+        - **{total_cost * 100:.2f}¢**"""
 
     col1.info(
         f"""
