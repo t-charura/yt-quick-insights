@@ -1,7 +1,7 @@
 [project]
 name = "yt-quick-insights"
 version = "1.0.2"
-description = ""
+description = "Summarize YouTube videos and ask questions about them with OpenAI models"
 authors = [{ name = "Tendai", email = "tendai.charura@gmail.com" }]
 license = "MIT"
 license-files = ["LICENSE"]

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png"  alt="project-banner">
+  <img src="https://raw.githubusercontent.com/t-charura/yt-quick-insights/main/docs/images/banner.png"  alt="project-banner">
 </p>
 
 *YouTube Quick Insights is a Python webapp designed to help users rapidly extract insights from YouTube content.
@@ -55,17 +55,17 @@ You can also read more about this project in my [Medium blog post](https://mediu
 ### Build with
 
 <p>
-  <img src="docs/images/python.png" width="30" alt="python-logo" align="top">
+  <img src="https://raw.githubusercontent.com/t-charura/yt-quick-insights/main/docs/images/python.png" width="30" alt="python-logo" align="top">
   <a href="https://www.python.org/">Python</a>
 </p>
 
 <p>
-  <img src="docs/images/langchain.png" width="30" alt="langchain-logo" align="top">
+  <img src="https://raw.githubusercontent.com/t-charura/yt-quick-insights/main/docs/images/langchain.png" width="30" alt="langchain-logo" align="top">
   <a href="https://github.com/langchain-ai/langchain">LangChain</a>
 </p>
 
 <p>
-  <img src="docs/images/streamlit.png" width="33" alt="streamlit-logo" align="top">
+  <img src="https://raw.githubusercontent.com/t-charura/yt-quick-insights/main/docs/images/streamlit.png" width="33" alt="streamlit-logo" align="top">
   <a href="https://github.com/streamlit/streamlit">Streamlit</a>
 </p>
 
