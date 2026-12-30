@@ -11,12 +11,6 @@ video_insights = st.Page(
     default=True,
 )
 
-playlist_insights = st.Page(
-    page="views/playlist_insights.py",
-    title="From Playlist",
-    icon=":material/playlist_play:",
-)
-
 extraction_methods = st.Page(
     page="views/extraction_methods.py",
     title="Extraction Methods",
@@ -47,7 +41,7 @@ components.load_css(settings.STYLES_CSS)
 # Navigation
 pg = st.navigation(
     {
-        "Extract Insights": [video_insights, playlist_insights],
+        "Extract Insights": [video_insights],
         "Help": [extraction_methods],
         "Configuration": [custom_extraction_method, default_values_with_env],
     }

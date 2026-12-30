@@ -4,7 +4,7 @@
 
 *YouTube Quick Insights is a Python webapp designed to help users rapidly extract insights from YouTube content.
 This application enables you to summarize videos, extract key information,
-and analyze entire playlists without spending hours watching them.*
+and ask questions about them without spending hours watching.*
 
 <p align="center">
 	<img src="https://img.shields.io/github/license/t-charura/yt-quick-insights?style=default&logo=opensourceinitiative&logoColor=white&color=5bb8fc" alt="license">
@@ -31,8 +31,8 @@ and analyze entire playlists without spending hours watching them.*
 ## About the Project
 
 With the overwhelming volume of content on YouTube, finding relevant information can be time-consuming and inefficient.
-YouTube Quick Insights solves this by instantly summarizing videos, extracting key information, and analyzing entire
-playlists.
+YouTube Quick Insights solves this by instantly summarizing videos, extracting key information, and answering your
+questions about them.
 This AI-powered app saves time and enhances knowledge retention, making learning from YouTube content easier and more
 effective.
 You can also read more about this project in my [Medium blog post](https://medium.com/@tendai.charura/instant-youtube-insights-skip-the-viewing-keep-the-learning-f42404729e58).
@@ -41,8 +41,6 @@ You can also read more about this project in my [Medium blog post](https://mediu
 
 - **🎥 Video Insights**: Extract relevant information from individual YouTube videos using various extraction methods.
 - **❓ Question-Based Insights**: Ask specific questions about a video to get targeted information.
-- **📚 Playlist Analysis**: Analyze each video in a playlist and generate a comprehensive summary of the playlist's
-  content.
 - **🔧 Flexible Extraction Methods**: Choose from pre-defined extraction methods or create custom ones to suit your
   needs.
 
@@ -50,7 +48,6 @@ You can also read more about this project in my [Medium blog post](https://mediu
 
 - **⏱️ Time-Saving**: Obtain critical information from videos without spending hours watching them.
 - **🎛️ Customizable Analysis**: Tailor the extraction process to focus on specific aspects of the content.
-- **📈 Scalable**: Effortlessly analyze individual videos or entire playlists.
 - **🧠 Enhanced Learning & Retention**: Use generated summaries for personal notes to review content later, improving
   long-term retention.
 - **🖱️ Ease of Use**: Simple and user-friendly web interface.
@@ -152,7 +149,6 @@ uv run pytest          # run the tests
 - [x] Publish on PyPI
 - [x] Transform the CLI into a web app
 - [ ] Deploy the web app (Simplify user experience: no need to install locally)
-- [ ] Implement parallelization for extracting insights from YouTube Playlists
 
 ## Contact
 
