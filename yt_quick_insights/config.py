@@ -19,8 +19,6 @@ class Settings(BaseSettings):
     STREAMLIT_APP: Path = PROJECT_DIR / "frontend" / "streamlit_app.py"
     STYLES_CSS: Path = PROJECT_DIR / "frontend" / "static" / "styles.css"
 
-    MAX_TOKENS: int = 25_000
-
     DEFAULT_LANGUAGES: List[str] = [
         "en",
         "es",
